@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Основное зеркало укажи здесь, если есть домен, например:
+# Host: https://example.ru
+
+Sitemap: /sitemap.xml
