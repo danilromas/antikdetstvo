@@ -1,84 +1,37 @@
-# Welcome to your Lovable project
+# АНТИК.Детство — интернет-магазин ёлочных игрушек
 
-## Project info
+Интернет-магазин фабрики ёлочных игрушек: каталог винтажных и современных игрушек, коллекции, подарочные наборы, корзина и онлайн-оплата через ЮKassa с уведомлениями о заказах в Telegram.
 
-**URL**: https://lovable.dev/projects/217e6cd6-ef5f-495a-b34a-b5ff2343307f
+## Возможности
 
-## How can I edit this code?
+- Каталог с фильтрами, страницы коллекций и товаров
+- Корзина и оформление заказа
+- **Онлайн-оплата через ЮKassa:** отдельный Node.js-сервис создаёт платёж, редиректит на страницу оплаты и принимает вебхук об успешной оплате
+- Уведомления о новых оплаченных заказах в Telegram
+- Личный кабинет покупателя и админ-панель
+- Адаптивная вёрстка, SEO-метатеги
 
-There are several ways of editing your application.
+## Стек
 
-**Use Lovable**
+**Frontend:** React · TypeScript · Vite · Tailwind CSS · shadcn/ui · React Router · TanStack Query · react-hook-form + zod  
+**Backend:** Supabase (БД, авторизация) · Node.js-proxy для ЮKassa (`server/yookassa-proxy`) · Telegram Bot API  
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/217e6cd6-ef5f-495a-b34a-b5ff2343307f) and start prompting.
+## Запуск
 
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Переменные окружения и настройка бэкенда — в [`BACKEND_SETUP.md`](./BACKEND_SETUP.md), деплой — в [`DEPLOY.md`](./DEPLOY.md).
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Оплата (ЮKassa)
 
-**Use GitHub Codespaces**
+1. В `server/yookassa-proxy` установить зависимости и создать `.env` с `YOOKASSA_SHOP_ID`, `YOOKASSA_SECRET_KEY`, `PUBLIC_RETURN_URL`.
+2. Для уведомлений в Telegram добавить `TELEGRAM_BOT_TOKEN` и `TELEGRAM_CHAT_ID`, в кабинете ЮKassa настроить вебхук на `https://адрес-proxy/yookassa-webhook`.
+3. Запустить proxy (`npm run dev`) или задеплоить на любой Node-хостинг.
+4. В основном проекте указать `VITE_PAYMENT_SERVER_URL=https://адрес-proxy`.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+---
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-- Supabase (Backend as a Service) - для бекенда без VPS
-
-## Backend Setup / Оплата
-
-- Основной бекенд: **Supabase** (см. [BACKEND_SETUP.md](./BACKEND_SETUP.md)).
-- Для оплаты через YooKassa используется отдельный мини-proxy (`server/yookassa-proxy`), который создаёт платеж, возвращает `confirmation_url` и принимает вебхук от YooKassa, чтобы отправить уведомление в Telegram.
-  1. В папке `server/yookassa-proxy` установить зависимости и создать `.env` с `YOOKASSA_SHOP_ID`, `YOOKASSA_SECRET_KEY`, `PUBLIC_RETURN_URL`.
-  2. Если нужны уведомления в Telegram — добавить в `.env` proxy переменные `TELEGRAM_BOT_TOKEN` и `TELEGRAM_CHAT_ID`, а в кабинете YooKassa настроить вебхук на `https://адрес-proxy/yookassa-webhook`.
-  3. Запустить proxy локально (`npm run dev`) или задеплойть на любой Node-хостинг.
-  4. В основном проекте прописать `VITE_PAYMENT_SERVER_URL=https://адрес-proxy`.
-  5. Страница `Checkout` начнёт автоматически отправлять запрос на `/create-payment`, редиректить пользователя на YooKassa, а после успешной оплаты YooKassa пришлёт уведомление на proxy, который отправит сообщение в Telegram.
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/217e6cd6-ef5f-495a-b34a-b5ff2343307f) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Автор: [Данил Ромашкан](https://github.com/danilromas)
